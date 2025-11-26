@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Quiz</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Pular para conteúdo</a>
+
+<div class="app">
+    <header class="header">
+        <div class="brand">
+            <h1>Nexus Quiz</h1>
+            <p class="tag">Anime • Mangá • HQ • Games • Filmes • Séries • Infância</p>
+        </div>
+
+        <div class="controls">
+            <button class="icon" id="toggleTheme">🌙</button>
+            <label class="small-toggle">
+                <input type="checkbox" id="contrastMode">
+                Contraste
+            </label>
+            <label class="small-toggle">
+                <input type="checkbox" id="fontMode">
+                Fonte grande
+            </label>
+        </div>
+    </header>
+
+    <!-- ===================== TELAS ===================== -->
+
+    <main class="main" id="main">
+
+        <!-- MENU PRINCIPAL -->
+        <section id="screen-menu" class="screen active">
+            <h2 class="title">Escolha uma categoria</h2>
+            <p class="subtitle">São 14 categorias geek diferentes!</p>
+
+            <div class="grid" id="categoryGrid"></div>
+        </section>
+
+        <!-- DIFICULDADE -->
+        <section id="screen-difficulty" class="screen">
+            <h2 class="title">Escolha a dificuldade</h2>
+
+            <div class="diff-row">
+                <button class="diff diff-easy" data-diff="facil">Fácil</button>
+                <button class="diff diff-medium" data-diff="medio">Médio</button>
+                <button class="diff diff-hard" data-diff="dificil">Difícil</button>
+            </div>
+
+            <button class="btn btn-back" id="backToMenu">Voltar ao Menu</button>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="screen-quiz" class="screen">
+            <div class="topbar">
+                <div class="scorebox">Pontos: <span id="score">0</span></div>
+                <div class="progressbox">Pergunta <span id="current">0</span>/3</div>
+            </div>
+
+            <div class="quiz-header">
+                <span class="badge" id="categoryBadge"></span>
+                <span class="badge" id="difficultyBadge"></span>
+            </div>
+
+            <div class="card">
+                <h3 id="qText"></h3>
+                <p class="muted" id="qNumber"></p>
+
+                <div class="options" id="options"></div>
+
+                <div class="quiz-controls">
+                    <button class="btn btn-back" id="btnBackDifficulty">Voltar</button>
+                    <button class="btn btn-next" id="btnNext">Próxima</button>
+                </div>
+
+                <div id="result" class="result" style="display:none"></div>
+            </div>
+        </section>
+
+        <!-- FIM -->
+        <section id="screen-final" class="screen">
+            <h2 class="title">Resultado Final</h2>
+            <p class="subtitle">Seu desempenho no quiz</p>
+
+            <div class="result" id="finalScore"></div>
+
+            <button class="btn btn-back" id="restart">Voltar ao Menu Principal</button>
+        </section>
+
+    </main>
+
+    <footer class="footer">Desenvolvido por Glauber — TCC Nota Máxima 🚀</footer>
+</div>
+<div id="quiz-container">
+    <h1 id="question"></h1>
+
+    <div id="answers"></div>
+
+    <button id="next-btn" style="display:none;">Próxima</button>
+</div>
+
+<div id="result-screen" style="display:none;">
+    <h2>Resultado Final</h2>
+    <p id="score"></p>
+
+    <h3>Perguntas que você errou:</h3>
+    <ul id="wrong-list"></ul>
+
+    <button onclick="restartQuiz()">Reiniciar</button>
+    <button onclick="backToMenu()">Voltar ao Menu</button>
+</div>
+
+<script src="script.js"></script> <script>
+    const questions = [
+        {
+            pergunta: "Quem é o protagonista de Naruto?",
+            respostas: ["Sasuke", "Naruto", "Kakashi", "Madara"],
+            correta: 1
+        },
+        {
+            pergunta: "Qual o autor de One Piece?",
+            respostas: ["Kishimoto", "Oda", "Toriyama", "Togashi"],
+            correta: 1
+        }
+    ];
+    
+    let current = 0;
+    let score = 0;
+    let wrongAnswers = [];
+    
+    function loadQuestion() {
+        const q = questions[current];
+        document.getElementById("question").textContent = q.pergunta;
+    
+        const answersDiv = document.getElementById("answers");
+        answersDiv.innerHTML = "";
+    
+        q.respostas.forEach((resposta, index) => {
+            const btn = document.createElement("button");
+            btn.textContent = resposta;
+            btn.onclick = () => checkAnswer(index);
+            answersDiv.appendChild(btn);
+        });
+    }
+    
+    function checkAnswer(selected) {
+        const q = questions[current];
+        const buttons = document.querySelectorAll("#answers button");
+    
+        buttons.forEach((btn, i) => {
+            if (i === q.correta) btn.classList.add("correct");
+            else if (i === selected) btn.classList.add("wrong");
+            btn.disabled = true;
+        });
+    
+        if (selected === q.correta) {
+            score++;
+        } else {
+            wrongAnswers.push({
+                pergunta: q.pergunta,
+                respostaCorreta: q.respostas[q.correta],
+                suaResposta: q.respostas[selected]
+            });
+        }
+    
+        document.getElementById("next-btn").style.display = "block";
+    }
+    
+    document.getElementById("next-btn").onclick = () => {
+        current++;
+        if (current < questions.length) {
+            loadQuestion();
+            document.getElementById("next-btn").style.display = "none";
+        } else {
+            showResults();
+        }
+    };
+    
+    function showResults() {
+        document.getElementById("quiz-container").style.display = "none";
+        document.getElementById("result-screen").style.display = "block";
+    
+        document.getElementById("score").textContent =
+            `Acertos: ${score} / ${questions.length}`;
+    
+        const wrongList = document.getElementById("wrong-list");
+        wrongList.innerHTML = "";
+    
+        wrongAnswers.forEach(item => {
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <strong>${item.pergunta}</strong><br>
+                Sua resposta: <span style="color:red;">${item.suaResposta}</span><br>
+                Resposta correta: <span style="color:green;">${item.respostaCorreta}</span>
+            `;
+            wrongList.appendChild(li);
+        });
+    }
+    
+    function restartQuiz() {
+        current = 0;
+        score = 0;
+        wrongAnswers = [];
+    
+        document.getElementById("result-screen").style.display = "none";
+        document.getElementById("quiz-container").style.display = "block";
+    
+        loadQuestion();
+    }
+    
+    function backToMenu() {
+        alert("Aqui você coloca a função de voltar ao menu principal.");
+    }
+    
+    loadQuestion();
+    </script>
+    
+</body>
+</html>

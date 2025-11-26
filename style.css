@@ -1,0 +1,360 @@
+/* ===========================================================
+   TEMA GERAL • TEXTO BRANCO E CONTRASTE OTIMIZADO
+   =========================================================== */
+
+   :root{
+    --bg:#0b1220;
+    --card:#0f1a2b;
+
+    /* Texto totalmente branco e secundário mais claro */
+    --muted:#e0e0e0;
+    --text:#ffffff;
+
+    --accent:#6b4eff;
+    --accent-2:#ffd32a;
+    --success:#16a34a;
+    --danger:#ef4444;
+    --radius:12px;
+    --maxw:1100px;
+    --focus: 3px solid rgba(255,211,42,0.95);
+    --font-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* Reset e base */
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+    margin:0;
+    font-family:var(--font-base);
+    background:linear-gradient(180deg,var(--bg),#071229);
+    color:var(--text); /* ← Texto branco aqui */
+    padding:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.app{
+    width:100%;
+    max-width:var(--maxw);
+    background:rgb(0, 0, 0);
+    border-radius:14px;
+    padding:12px;
+    box-shadow:0 20px 40px rgba(2,6,23,0.6)
+}
+
+/* Skip link */
+.skip-link{
+    position:absolute;
+    left:-999px
+}
+.skip-link:focus{
+    left:16px;
+    top:12px;
+    background:#fffffff7;
+    padding:8px;
+    border-radius:6px
+}
+
+/* Header */
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 18px;
+    border-bottom:1px solid rgba(255,255,255,0.05)
+}
+
+.brand h1{
+    margin:0;
+    font-size:1.55rem;
+    color:var(--accent);
+}
+.tag{
+    margin:2px 0 0;
+    color:var(--muted);
+    font-size:0.95rem;
+}
+
+/* Controls */
+.controls{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.icon{
+    background:transparent;
+    border:1px solid #aaa;
+    padding:8px;
+    border-radius:8px;
+    color:var(--text);
+    cursor:pointer
+}
+
+.small-toggle{
+    display:inline-flex;
+    gap:6px;
+    align-items:center;
+    background:transparent;
+    padding:6px 8px;
+    border-radius:8px;
+    color:var(--muted)
+}
+
+.small-toggle input{transform:scale(1.05)}
+
+/* Main / screens */
+.main{padding:18px}
+.screen{display:none}
+.screen.active{display:block}
+
+/* Topbar */
+.scorebox,.progressbox{
+    background:rgb(0, 0, 0);
+    padding:8px 12px;
+    border-radius:10px;
+    color:var(--muted)
+}
+
+/* Grid categories */
+.title{
+    font-size:1.25rem;
+    margin:6px 0;
+    color:white;
+}
+.subtitle{
+    color:var(--muted);
+    margin:0 0 12px 0
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:12px
+}
+
+.card{
+    background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+    padding:18px;
+    border-radius:12px;
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,0.05);
+    text-align:center;
+    color:white; /* ← texto branco */
+}
+
+.card:focus{outline:var(--focus)}
+.card h3{
+    margin:0;
+    font-size:1.05rem;
+    color:white; /* ← texto branco */
+}
+
+/* Difficulty buttons */
+.diff-row{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin:12px 0
+}
+
+/* Cores que você pediu */
+.diff-easy{
+    background:rgba(22,163,74,0.18);
+    border:1px solid rgba(22,163,74,0.55);
+    color:#4ade80;
+}
+
+.diff-medium{
+    background:rgba(255,211,42,0.18);
+    border:1px solid rgba(255,211,42,0.55);
+    color:#facc15;
+}
+
+.diff-hard{
+    background:rgba(239,68,68,0.18);
+    border:1px solid rgba(239,68,68,0.55);
+    color:#ef4444;
+}
+
+.diff[aria-checked="true"]{
+    box-shadow:0 8px 20px rgba(0,0,0,0.5);
+    transform:translateY(-2px)
+}
+
+/* Quiz */
+.quiz-header{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+    flex-wrap:wrap
+}
+
+.badge{
+    background:rgba(255,255,255,0.02);
+    padding:8px 12px;
+    border-radius:10px;
+    font-weight:700;
+    color:var(--muted)
+}
+
+#qText{
+    font-size:1.2rem;
+    margin:0;
+    color:white;
+}
+
+.muted{color:var(--muted);margin-top:6px}
+
+.options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:14px
+}
+
+.option{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:12px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.05);
+    cursor:pointer;
+    border:2px solid transparent;
+    color:white;
+}
+
+.option.correct{
+    border-color:rgba(22,163,74,0.45);
+    background:rgba(22,163,74,0.18)
+}
+.option.wrong{
+    border-color:rgba(239,68,68,0.45);
+    background:rgba(239,68,68,0.18)
+}
+
+/* Quiz controls */
+.quiz-controls{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    margin-top:14px
+}
+
+.btn{
+    padding:10px 16px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    color:white;
+}
+
+/* Botões especiais */
+.btn-back{
+    background:rgba(107,78,255,0.15);
+    border:1px solid var(--accent);
+    color:var(--accent);
+    font-weight:600;
+}
+
+.btn-next{
+    background:var(--accent);
+    color:white;
+    font-weight:700;
+}
+
+.btn-confirm{
+    background:var(--accent-2);
+    color:black;
+    font-weight:700;
+}
+
+.btn-ghost{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.1);
+    color:var(--muted)
+}
+
+.result{
+    margin-top:14px;
+    padding:12px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.05)
+}
+
+/* Footer */
+.footer{
+    text-align:center;
+    padding:12px;
+    color:var(--muted);
+    font-size:0.9rem;
+    margin-top:10px
+}
+
+/* Accessibility toggles */
+body.alt-contrast{filter:contrast(1.25) saturate(1.15)}
+body.dyslexic{font-family:"OpenDyslexic", Arial, sans-serif}
+body.font-big{font-size:18px}
+body.font-small{font-size:14px}
+
+/* Responsive */
+@media (max-width:760px){
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px
+    }
+    .grid{
+        grid-template-columns:repeat(auto-fit,minmax(140px,1fr))
+    }
+}
+#quiz-container, #result-screen {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+#answers button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.correct {
+    background: #4CAF50 !important;
+    color: white;
+}
+
+.wrong {
+    background: #F44336 !important;
+    color: white;
+}
+.error-box {
+    background: #330000;
+    border-left: 5px solid #ff4444;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.error-box p {
+    margin: 3px 0;
+    color: #fff;
+}
+
+.success {
+    padding: 10px;
+    background: #003300;
+    border-left: 5px solid #33ff88;
+    border-radius: 8px;
+    color: #fff;
+}
